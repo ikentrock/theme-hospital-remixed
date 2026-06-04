@@ -31,6 +31,12 @@ For the minimal presets, install core packages:
 C:\vcpkg\vcpkg install sdl2 sdl2-mixer lua freetype libpng zlib --triplet x64-windows
 ```
 
+### Optional packages (for full build with movies, update check, MIDI)
+
+```powershell
+C:\vcpkg\vcpkg install ffmpeg libcurl rtmidi --triplet x64-windows
+```
+
 ## Minimal build
 
 ```powershell

@@ -32,7 +32,7 @@ Minimal:
 sudo pacman -S cmake ninja lua freetype2 libpng sdl2 sdl2_mixer zlib
 ```
 
-Full (optional):
+Full build (optional):
 ```bash
 sudo pacman -S ffmpeg curl rtmidi
 ```
@@ -43,6 +43,11 @@ Minimal:
 ```bash
 sudo dnf install cmake ninja-build lua-devel freetype-devel libpng-devel \
   SDL2-devel SDL2_mixer-devel zlib-devel
+```
+
+Full build (optional):
+```bash
+sudo dnf install ffmpeg libcurl-devel rtmidi-devel
 ```
 
 ## Configure and build

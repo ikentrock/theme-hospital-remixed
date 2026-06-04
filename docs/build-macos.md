@@ -28,6 +28,23 @@ cmake --preset dev-minimal-debug
 cmake --build --preset dev-minimal-debug
 ```
 
+### vcpkg setup (for release builds only)
+
+Release presets (`macos-arm64-rel`, `macos-x64-rel`) use vcpkg for reproducible dependencies.
+Bootstrap vcpkg if you haven't already:
+
+```bash
+git clone https://github.com/microsoft/vcpkg ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+```
+
+Then set the toolchain in your CMake configure command:
+```bash
+cmake --preset macos-arm64-rel -DCMAKE_TOOLCHAIN_FILE=~/vcpkg/scripts/buildsystems/vcpkg.cmake
+```
+
+For everyday development, the minimal presets use Homebrew and do not need vcpkg.
+
 ## Configure and build (release)
 
 For Apple Silicon:
