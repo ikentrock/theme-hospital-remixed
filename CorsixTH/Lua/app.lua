@@ -1417,9 +1417,12 @@ function App:checkInstallFolder()
   if self.config.theme_hospital_install then
     status, _ = self.fs:setRoot(self.config.theme_hospital_install)
   end
-  local message = "Please make sure that you point the game to" ..
-      " a valid copy of the data files from the original game," ..
-      " as said files are required for graphics and sounds."
+  local message = "Please point the game to a valid Theme Hospital data directory." ..
+      " This fork does not include the commercial game assets." ..
+      " You can obtain a legal copy from GOG.com or the EA App." ..
+      " The directory must contain the Data/, Levels/, and QData/ sub-folders." ..
+      " Change the data directory via Options in the main menu or by editing" ..
+      " the config file directly."
   if not status then
     -- Table of predictable places. First three are platform independent,
     -- then macOS app and its parent folder, GOG bundle,
@@ -1487,8 +1490,11 @@ function App:checkInstallFolder()
   check("QData" .. pathsep .. "SPointer.dat")
   if #missing ~= 0 then
     missing = table.concat(missing, ", ")
-    message = "Invalid Theme Hospital folder specified in config file, " ..
-        "as at least the following files are missing: " .. missing .. ".\n" ..
+    message = "The game data directory is invalid or is missing required files." ..
+        " This fork does not include commercial Theme Hospital assets;" ..
+        " obtain a legal copy from GOG.com or the EA App." ..
+        " The directory must contain Data/, Levels/, and QData/ sub-folders." ..
+        " Missing files: " .. missing .. ".\n" ..
         message
     print(message)
     print("Trying to let the user select a new one.")

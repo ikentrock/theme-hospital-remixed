@@ -105,6 +105,40 @@
         "CMAKE_CXX_COMPILER": "clang++",
         "CMAKE_MAKE_PROGRAM": "/usr/bin/make"
       }
+    },
+    {
+      "name": "dev-minimal-debug",
+      "displayName": "Minimal Developer Debug",
+      "description": "Debug build requiring only core deps (SDL2, SDL_mixer, Lua, FreeType2, libpng, zlib). No FFmpeg, curl, or RtMidi needed. USE_SOURCE_DATADIRS lets you run from the source tree without installing.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/minimal-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "WITH_MOVIES": "OFF",
+        "WITH_UPDATE_CHECK": "OFF",
+        "WITH_MIDI_DEVICE": "OFF",
+        "BUILD_TOOLS": "OFF",
+        "BUILD_ANIMVIEW": "OFF",
+        "ENABLE_UNIT_TESTS": "OFF",
+        "USE_SOURCE_DATADIRS": "ON"
+      }
+    },
+    {
+      "name": "dev-minimal-release",
+      "displayName": "Minimal Developer Release",
+      "description": "RelWithDebInfo build with optional dependencies disabled. Good for performance testing without full release infrastructure.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/minimal-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "WITH_MOVIES": "OFF",
+        "WITH_UPDATE_CHECK": "OFF",
+        "WITH_MIDI_DEVICE": "OFF",
+        "BUILD_TOOLS": "OFF",
+        "BUILD_ANIMVIEW": "OFF",
+        "ENABLE_UNIT_TESTS": "OFF",
+        "USE_SOURCE_DATADIRS": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -141,6 +175,16 @@
     {
       "name": "macos-x64-rel",
       "configurePreset": "macos-x64-rel",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "dev-minimal-debug",
+      "configurePreset": "dev-minimal-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "dev-minimal-release",
+      "configurePreset": "dev-minimal-release",
       "configuration": "RelWithDebInfo"
     }
   ],
@@ -207,6 +251,22 @@
         "outputOnFailure": true
       },
       "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "dev-minimal-debug",
+      "configurePreset": "dev-minimal-debug",
+      "output": {
+        "outputOnFailure": true,
+        "verbosity": "verbose"
+      }
+    },
+    {
+      "name": "dev-minimal-release",
+      "configurePreset": "dev-minimal-release",
+      "output": {
+        "outputOnFailure": true,
+        "verbosity": "verbose"
+      }
     }
   ]
 }
