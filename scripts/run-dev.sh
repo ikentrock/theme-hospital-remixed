@@ -11,8 +11,12 @@ if [[ "$(uname)" == "Darwin" ]]; then
     echo "Error: $APP not found. Run scripts/build-dev.sh first." >&2
     exit 1
   fi
-  echo "Launching CorsixTH.app..."
-  open "$APP" --args "$@"
+  MACOS_BIN="$APP/Contents/MacOS/CorsixTH"
+  if [ ! -f "$MACOS_BIN" ]; then
+    echo "Error: $MACOS_BIN not found. Run scripts/build-dev.sh first." >&2
+    exit 1
+  fi
+  exec "$MACOS_BIN" "$@"
 else
   BIN="$ROOT/build/minimal-debug/CorsixTH/CorsixTH"
   if [ ! -f "$BIN" ]; then
