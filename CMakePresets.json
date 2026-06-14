@@ -139,6 +139,42 @@
         "ENABLE_UNIT_TESTS": "OFF",
         "USE_SOURCE_DATADIRS": "ON"
       }
+    },
+    {
+      "name": "dev-no-movies",
+      "displayName": "Developer Debug — No Movies",
+      "description": "Debug build with movies disabled (no FFmpeg required). All other optional deps still active if present. Use to test builds without video playback.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/no-movies",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "WITH_MOVIES": "OFF",
+        "USE_SOURCE_DATADIRS": "ON"
+      }
+    },
+    {
+      "name": "dev-no-update-check",
+      "displayName": "Developer Debug — No Update Check",
+      "description": "Debug build with update checking disabled (no curl required). All other optional deps still active if present.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/no-update-check",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "WITH_UPDATE_CHECK": "OFF",
+        "USE_SOURCE_DATADIRS": "ON"
+      }
+    },
+    {
+      "name": "dev-no-midi",
+      "displayName": "Developer Debug — No MIDI",
+      "description": "Debug build with MIDI device support disabled (no RtMidi required). All other optional deps still active if present.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/no-midi",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "WITH_MIDI_DEVICE": "OFF",
+        "USE_SOURCE_DATADIRS": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -186,6 +222,21 @@
       "name": "dev-minimal-release",
       "configurePreset": "dev-minimal-release",
       "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "dev-no-movies",
+      "configurePreset": "dev-no-movies",
+      "configuration": "Debug"
+    },
+    {
+      "name": "dev-no-update-check",
+      "configurePreset": "dev-no-update-check",
+      "configuration": "Debug"
+    },
+    {
+      "name": "dev-no-midi",
+      "configurePreset": "dev-no-midi",
+      "configuration": "Debug"
     }
   ],
   "testPresets": [
@@ -263,6 +314,30 @@
     {
       "name": "dev-minimal-release",
       "configurePreset": "dev-minimal-release",
+      "output": {
+        "outputOnFailure": true,
+        "verbosity": "verbose"
+      }
+    },
+    {
+      "name": "dev-no-movies",
+      "configurePreset": "dev-no-movies",
+      "output": {
+        "outputOnFailure": true,
+        "verbosity": "verbose"
+      }
+    },
+    {
+      "name": "dev-no-update-check",
+      "configurePreset": "dev-no-update-check",
+      "output": {
+        "outputOnFailure": true,
+        "verbosity": "verbose"
+      }
+    },
+    {
+      "name": "dev-no-midi",
+      "configurePreset": "dev-no-midi",
       "output": {
         "outputOnFailure": true,
         "verbosity": "verbose"

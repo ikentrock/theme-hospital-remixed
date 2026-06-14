@@ -52,6 +52,40 @@ QData/
 ```
 This is typically the root of the Theme Hospital installation directory.
 
+## Helper scripts
+
+The `scripts/` directory provides wrappers around the cmake commands for the minimal developer build.
+
+### Unix (macOS and Linux)
+
+```bash
+# First time only — configure the build system:
+./scripts/configure-dev.sh
+
+# Build the game:
+./scripts/build-dev.sh
+
+# Run the game:
+./scripts/run-dev.sh
+```
+
+These scripts auto-configure before building if the build directory is missing.
+
+### Windows
+
+```powershell
+# First time only:
+scripts\configure-dev.bat
+
+# Build:
+scripts\build-dev.bat
+
+# Run:
+scripts\run-dev.bat
+```
+
+Using the scripts is equivalent to `cmake --preset dev-minimal-debug` + `cmake --build --preset dev-minimal-debug`. Use the cmake commands directly if you need to pass extra flags or use a different preset.
+
 ## Available presets
 
 ```bash
